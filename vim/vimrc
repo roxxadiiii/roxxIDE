@@ -1,0 +1,35 @@
+vim9script
+
+g:roxxide_start = reltime()
+g:mapleader = ' '
+g:maplocalleader = ' '
+
+const root = resolve(expand('<sfile>:p:h'))
+g:roxxide_root = root
+g:roxxide_state = root .. '/.state'
+
+if stridx(&runtimepath, root) == -1
+  execute 'set runtimepath^=' .. fnameescape(root)
+endif
+if stridx(&packpath, root) == -1
+  execute 'set packpath^=' .. fnameescape(root)
+endif
+
+if isdirectory(root .. '/pack/roxxide/start')
+  packloadall!
+endif
+
+call roxxide#options#Setup()
+call roxxide#plugins#Setup()
+call roxxide#ui#theme#Setup()
+call roxxide#ui#statusline#Setup()
+call roxxide#autocmds#Setup()
+call roxxide#keymaps#Setup()
+call roxxide#diagnostics#Setup()
+call roxxide#lsp#Setup()
+call roxxide#colors#Setup()
+call roxxide#autosave#Setup()
+call roxxide#format#Setup()
+call roxxide#tex#Setup()
+call roxxide#markdown#Setup()
+call roxxide#ui#dashboard#Setup()
