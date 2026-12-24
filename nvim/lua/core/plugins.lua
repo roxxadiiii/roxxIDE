@@ -9,6 +9,9 @@ local specs = {
   { src = "https://github.com/mason-org/mason.nvim", name = "mason.nvim" },
   { src = "https://github.com/rachartier/tiny-inline-diagnostic.nvim", name = "tiny-inline-diagnostic.nvim" },
   { src = "https://github.com/stevearc/conform.nvim", name = "conform.nvim" },
+  { src = "https://github.com/lervag/vimtex", name = "vimtex" },
+  { src = "https://github.com/nvim-treesitter/nvim-treesitter", name = "nvim-treesitter" },
+  { src = "https://github.com/MeanderingProgrammer/render-markdown.nvim", name = "render-markdown.nvim" },
 }
 
 if #specs > 0 then

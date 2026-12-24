@@ -55,6 +55,16 @@ local servers = {
       },
     },
   },
+  cssls = {
+    cmd = { "vscode-css-language-server", "--stdio" },
+    filetypes = { "css", "scss", "less" },
+    root_markers = { "package.json", ".git" },
+    settings = {
+      css = { validate = true },
+      scss = { validate = true },
+      less = { validate = true },
+    },
+  },
   lua_ls = {
     cmd = { "lua-language-server" },
     filetypes = { "lua" },
@@ -86,6 +96,7 @@ local mason_packages = {
   "marksman",
   "bash-language-server",
   "lua-language-server",
+  "css-lsp",
   "prettier",
 }
 
@@ -115,6 +126,10 @@ local function on_attach(args)
     vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, { buffer = buf, silent = true })
   end
 
+  if client:supports_method("textDocument/documentColor") then
+    vim.keymap.set("n", "<leader>lp", vim.lsp.document_color.color_presentation, { buffer = buf, silent = true })
+  end
+
   local function map(lhs, fn)
     vim.keymap.set("n", lhs, fn, { buffer = buf, silent = true })
   end
@@ -132,6 +147,11 @@ end
 
 function M.setup()
   setup_mason()
+
+  local icons_ok = require("ui.icons").available()
+  vim.lsp.document_color.enable(true, nil, {
+    style = icons_ok and "virtual" or "■ ",
+  })
 
   local names = {}
   for name, cfg in pairs(servers) do
