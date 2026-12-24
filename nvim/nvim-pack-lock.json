@@ -1,0 +1,20 @@
+{
+  "plugins": {
+    "decay": {
+      "rev": "457014541ebcfb29bd660592a0b02f22c9e2d0e2",
+      "src": "https://github.com/decaycs/decay.nvim"
+    },
+    "dracula.nvim": {
+      "rev": "ae752c13e95fb7c5f58da4b5123cb804ea7568ee",
+      "src": "https://github.com/Mofiqul/dracula.nvim"
+    },
+    "rose-pine": {
+      "rev": "ff483051a47e27d84bdef47703538df1ed9f4a47",
+      "src": "https://github.com/rose-pine/neovim"
+    },
+    "tokyonight.nvim": {
+      "rev": "590951094a8f0b422b17c45788500fd719de86aa",
+      "src": "https://github.com/folke/tokyonight.nvim"
+    }
+  }
+}

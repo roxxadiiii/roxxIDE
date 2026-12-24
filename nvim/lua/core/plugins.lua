@@ -1,6 +1,11 @@
 local M = {}
 
-local specs = {}
+local specs = {
+  { src = "https://github.com/Mofiqul/dracula.nvim", name = "dracula.nvim" },
+  { src = "https://github.com/folke/tokyonight.nvim", name = "tokyonight.nvim" },
+  { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+  { src = "https://github.com/decaycs/decay.nvim", name = "decay" },
+}
 
 if #specs > 0 then
   vim.pack.add(specs)

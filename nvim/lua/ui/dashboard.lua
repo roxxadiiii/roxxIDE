@@ -76,6 +76,13 @@ local buttons = {
     end,
   },
   {
+    key = "t",
+    label = "theme",
+    action = function()
+      require("ui.theme").pick()
+    end,
+  },
+  {
     key = "u",
     label = "update plugins",
     action = function()
