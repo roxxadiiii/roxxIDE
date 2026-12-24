@@ -27,6 +27,23 @@ end)
 map("n", "<leader>t", function()
   require("ui.theme").pick()
 end)
+map("n", "<leader>ln", function()
+  local next_state = not vim.wo.number
+  vim.wo.number = next_state
+  if not next_state then
+    vim.wo.relativenumber = false
+  elseif vim.g.relnum_enabled then
+    vim.wo.relativenumber = true
+  end
+end)
+map("n", "<leader>lr", function()
+  local next_state = not vim.wo.relativenumber
+  vim.g.relnum_enabled = next_state
+  if next_state then
+    vim.wo.number = true
+  end
+  vim.wo.relativenumber = next_state
+end)
 map("n", "<leader>pu", function()
   require("core.plugins").update()
 end)

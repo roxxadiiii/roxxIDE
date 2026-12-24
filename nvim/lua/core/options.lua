@@ -21,6 +21,8 @@ opt.smartindent = true
 opt.wrap = false
 opt.scrolloff = 6
 opt.cursorline = true
+opt.laststatus = 3
+opt.showmode = false
 opt.shortmess:append("I")
 
 if vim.fn.executable("rg") == 1 then

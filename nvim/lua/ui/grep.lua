@@ -53,12 +53,17 @@ local function parse_line(line, cwd, is_rg)
   if cwd and vim.startswith(path, cwd .. "/") then
     rel = path:sub(#cwd + 2)
   end
+  local icons = require("ui.icons")
+  local icon, icon_hl = icons.file(vim.fs.basename(path))
+  local prefix = icon .. " "
   return {
     filename = path,
     lnum = tonumber(lnum) or 1,
     col = tonumber(col) or 1,
     text = text,
-    display = string.format("%s:%s  %s", rel, lnum, vim.trim(text)),
+    icon_len = #icon,
+    icon_hl = icon_hl,
+    display = string.format("%s%s:%s  %s", prefix, rel, lnum, vim.trim(text)),
   }
 end
 
@@ -179,9 +184,16 @@ function M.open(opts)
     vim.bo[list_buf].modifiable = false
     vim.api.nvim_buf_clear_namespace(list_buf, ns, 0, -1)
     for i, item in ipairs(items) do
-      local sep = item.display:find("  ", 1, true)
-      if sep then
+      local icon_end = item.icon_len or 0
+      if icon_end > 0 then
         vim.api.nvim_buf_set_extmark(list_buf, ns, i - 1, 0, {
+          end_col = icon_end,
+          hl_group = item.icon_hl or "Normal",
+        })
+      end
+      local sep = item.display:find("  ", icon_end + 1, true)
+      if sep then
+        vim.api.nvim_buf_set_extmark(list_buf, ns, i - 1, icon_end + 1, {
           end_col = sep - 1,
           hl_group = "Directory",
         })

@@ -86,6 +86,7 @@ local function render(keep_path)
   collect(state.root, 1, nodes)
   state.nodes = nodes
 
+  local icons = require("ui.icons")
   local lines = {}
   local hls = {}
   local target_row = prev_line
@@ -95,21 +96,27 @@ local function render(keep_path)
       target_row = i
     end
     if node.is_root then
+      local icon, icon_hl = icons.dir(true, true)
       local label = node.name ~= "" and node.name or state.root
-      lines[i] = label .. "/"
-      hls[i] = { i - 1, 0, #lines[i], "ExplorerRoot" }
+      lines[i] = icon .. " " .. label .. "/"
+      hls[#hls + 1] = { i - 1, 0, #icon, icon_hl }
+      hls[#hls + 1] = { i - 1, #icon + 1, #lines[i], "ExplorerRoot" }
     else
       local indent = string.rep("  ", node.depth)
       local hidden = vim.startswith(node.name, ".")
       if node.is_dir then
-        local mark = state.expanded[node.path] and "v " or "> "
-        lines[i] = indent .. mark .. node.name .. "/"
-        local hl = hidden and "ExplorerHidden" or "ExplorerDir"
-        hls[i] = { i - 1, #indent, #lines[i], hl }
+        local expanded = state.expanded[node.path] == true
+        local icon, icon_hl = icons.dir(expanded, false)
+        lines[i] = indent .. icon .. " " .. node.name .. "/"
+        local name_hl = hidden and "ExplorerHidden" or "ExplorerDir"
+        hls[#hls + 1] = { i - 1, #indent, #indent + #icon, hidden and "ExplorerHidden" or icon_hl }
+        hls[#hls + 1] = { i - 1, #indent + #icon + 1, #lines[i], name_hl }
       else
-        lines[i] = indent .. "  " .. node.name
-        local hl = hidden and "ExplorerHidden" or "ExplorerFile"
-        hls[i] = { i - 1, #indent, #lines[i], hl }
+        local icon, icon_hl = icons.file(node.name)
+        lines[i] = indent .. icon .. " " .. node.name
+        local name_hl = hidden and "ExplorerHidden" or "ExplorerFile"
+        hls[#hls + 1] = { i - 1, #indent, #indent + #icon, hidden and "ExplorerHidden" or icon_hl }
+        hls[#hls + 1] = { i - 1, #indent + #icon + 1, #lines[i], name_hl }
       end
     end
   end
