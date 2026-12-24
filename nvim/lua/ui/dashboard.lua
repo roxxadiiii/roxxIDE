@@ -241,6 +241,8 @@ end
 function M.open()
   set_highlights()
   local buf = vim.api.nvim_create_buf(false, true)
+  vim.bo[buf].buftype = "nofile"
+  vim.bo[buf].filetype = "dashboard"
   active_buf = buf
   vim.api.nvim_set_current_buf(buf)
   configure_buffer(buf)
