@@ -23,6 +23,13 @@ opt.scrolloff = 6
 opt.cursorline = true
 opt.laststatus = 3
 opt.showmode = false
+opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
+if vim.fn.exists("+autocomplete") == 1 then
+  opt.autocomplete = true
+end
+if vim.fn.exists("+pumborder") == 1 then
+  opt.pumborder = "rounded"
+end
 opt.shortmess:append("I")
 
 if vim.fn.executable("rg") == 1 then

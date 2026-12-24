@@ -6,6 +6,7 @@ local specs = {
   { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
   { src = "https://github.com/decaycs/decay.nvim", name = "decay" },
   { src = "https://github.com/nvim-tree/nvim-web-devicons", name = "nvim-web-devicons" },
+  { src = "https://github.com/mason-org/mason.nvim", name = "mason.nvim" },
 }
 
 if #specs > 0 then

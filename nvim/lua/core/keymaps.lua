@@ -48,3 +48,25 @@ end)
 map("n", "<leader>pc", function()
   require("core.plugins").clean()
 end)
+map("n", "<leader>lm", "<cmd>Mason<CR>")
+map("n", "<leader>ld", function()
+  vim.diagnostic.open_float({ border = "rounded" })
+end)
+map("n", "[d", function()
+  vim.diagnostic.jump({ count = -1, float = true })
+end)
+map("n", "]d", function()
+  vim.diagnostic.jump({ count = 1, float = true })
+end)
+map("i", "<Tab>", function()
+  return vim.fn.pumvisible() == 1 and "<C-n>" or "<Tab>"
+end, { expr = true })
+map("i", "<S-Tab>", function()
+  return vim.fn.pumvisible() == 1 and "<C-p>" or "<S-Tab>"
+end, { expr = true })
+map("i", "<CR>", function()
+  if vim.fn.pumvisible() == 1 and vim.fn.complete_info({ "selected" }).selected ~= -1 then
+    return "<C-y>"
+  end
+  return "<CR>"
+end, { expr = true })
