@@ -86,6 +86,7 @@ local mason_packages = {
   "marksman",
   "bash-language-server",
   "lua-language-server",
+  "prettier",
 }
 
 local function setup_mason()
@@ -101,23 +102,6 @@ local function setup_mason()
   vim.api.nvim_create_user_command("LspInstall", function()
     vim.cmd("MasonInstall " .. table.concat(mason_packages, " "))
   end, {})
-end
-
-local function setup_diagnostics()
-  local icons_ok = require("ui.icons").available()
-  local signs = {
-    [vim.diagnostic.severity.ERROR] = icons_ok and "󰅚" or "E",
-    [vim.diagnostic.severity.WARN] = icons_ok and "󰀪" or "W",
-    [vim.diagnostic.severity.INFO] = icons_ok and "󰋽" or "I",
-    [vim.diagnostic.severity.HINT] = icons_ok and "󰌶" or "H",
-  }
-  vim.diagnostic.config({
-    virtual_text = { prefix = "●", spacing = 2 },
-    severity_sort = true,
-    update_in_insert = false,
-    float = { border = "rounded", source = true },
-    signs = { text = signs },
-  })
 end
 
 local function on_attach(args)
@@ -144,14 +128,10 @@ local function on_attach(args)
   end)
   map("<leader>rn", vim.lsp.buf.rename)
   map("<leader>ca", vim.lsp.buf.code_action)
-  map("<leader>lf", function()
-    vim.lsp.buf.format({ async = true })
-  end)
 end
 
 function M.setup()
   setup_mason()
-  setup_diagnostics()
 
   local names = {}
   for name, cfg in pairs(servers) do

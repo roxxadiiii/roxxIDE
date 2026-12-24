@@ -7,6 +7,8 @@ local specs = {
   { src = "https://github.com/decaycs/decay.nvim", name = "decay" },
   { src = "https://github.com/nvim-tree/nvim-web-devicons", name = "nvim-web-devicons" },
   { src = "https://github.com/mason-org/mason.nvim", name = "mason.nvim" },
+  { src = "https://github.com/rachartier/tiny-inline-diagnostic.nvim", name = "tiny-inline-diagnostic.nvim" },
+  { src = "https://github.com/stevearc/conform.nvim", name = "conform.nvim" },
 }
 
 if #specs > 0 then
